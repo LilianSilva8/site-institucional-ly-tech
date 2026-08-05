@@ -1,5 +1,5 @@
 "use client"
-
+import { ContactForm } from "@/components/contact-form"
 import { Globe, Mail, MessageSquare, Phone, Send } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
@@ -76,51 +76,7 @@ export function Contact() {
           {/* Contact Form */}
           <Card className="lg:col-span-2 bg-card border-border">
             <CardContent className="p-6 lg:p-8">
-              <form className="space-y-6">
-                <div className="grid md:grid-cols-2 gap-6">
-                  <div className="space-y-2">
-                    <Label htmlFor="name" className="text-foreground">Nome</Label>
-                    <Input 
-                      id="name" 
-                      placeholder="Seu nome completo" 
-                      className="bg-muted border-border text-foreground placeholder:text-muted-foreground"
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="email" className="text-foreground">Email</Label>
-                    <Input 
-                      id="email" 
-                      type="email" 
-                      placeholder="seu@email.com" 
-                      className="bg-muted border-border text-foreground placeholder:text-muted-foreground"
-                    />
-                  </div>
-                </div>
-
-                <div className="space-y-2">
-                  <Label htmlFor="subject" className="text-foreground">Assunto</Label>
-                  <Input 
-                    id="subject" 
-                    placeholder="Como podemos ajudar?" 
-                    className="bg-muted border-border text-foreground placeholder:text-muted-foreground"
-                  />
-                </div>
-
-                <div className="space-y-2">
-                  <Label htmlFor="message" className="text-foreground">Mensagem</Label>
-                  <Textarea 
-                    id="message" 
-                    placeholder="Descreva seu projeto ou dúvida..." 
-                    rows={5}
-                    className="bg-muted border-border text-foreground placeholder:text-muted-foreground resize-none"
-                  />
-                </div>
-
-                <Button className="w-full bg-primary hover:bg-primary/90 text-primary-foreground py-6">
-                  <Send size={18} className="mr-2" />
-                  Enviar mensagem
-                </Button>
-              </form>
+              <ContactForm />
             </CardContent>
           </Card>
         </div>
