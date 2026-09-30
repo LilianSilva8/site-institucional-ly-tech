@@ -1,6 +1,6 @@
 "use client"
 
-import { useActionState } from "react"
+import { useState, type FormEvent } from "react"
 import { Send } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
@@ -8,17 +8,64 @@ import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Label } from "@/components/ui/label"
 
-import { sendContact, type ContactFormState } from "@/app/actions/send-contact"
-
-const initialState: ContactFormState = {
-  status: "idle",
+type ContactFormState = {
+  status: "idle" | "success" | "error"
+  message?: string
 }
 
 export function ContactForm() {
-  const [state, formAction] = useActionState(sendContact, initialState)
+  const [state, setState] = useState<ContactFormState>({ status: "idle" })
+  const [isSubmitting, setIsSubmitting] = useState(false)
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    setIsSubmitting(true)
+    setState({ status: "idle" })
+
+    const form = event.currentTarget
+    const formData = new FormData(form)
+    const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY
+
+    if (!accessKey) {
+      setState({ status: "error", message: "Serviço de e-mail indisponível no momento." })
+      setIsSubmitting(false)
+      return
+    }
+
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: accessKey,
+          subject: "Solicitação de Orçamento - Ly Tech",
+          from_name: "Site Ly Tech",
+          replyto: formData.get("email"),
+          nome: formData.get("nome"),
+          empresa: formData.get("empresa") || "-",
+          telefone: formData.get("telefone"),
+          email: formData.get("email"),
+          servico: formData.get("servico") || "-",
+          mensagem: formData.get("mensagem"),
+        }),
+      })
+      const result = (await response.json()) as { success?: boolean; message?: string }
+
+      if (!response.ok || !result.success) {
+        throw new Error(result.message)
+      }
+
+      setState({ status: "success" })
+      form.reset()
+    } catch {
+      setState({ status: "error", message: "Não foi possível enviar. Tente novamente." })
+    } finally {
+      setIsSubmitting(false)
+    }
+  }
 
   return (
-    <form action={formAction} className="space-y-6">
+    <form onSubmit={handleSubmit} className="space-y-6">
       <div className="grid md:grid-cols-2 gap-6">
 
         <div className="space-y-2">
@@ -97,10 +144,11 @@ export function ContactForm() {
 
       <Button
         type="submit"
+        disabled={isSubmitting}
         className="w-full bg-primary hover:bg-primary/90 text-primary-foreground py-6"
       >
         <Send size={18} className="mr-2" />
-        Enviar mensagem
+        {isSubmitting ? "Enviando..." : "Enviar mensagem"}
       </Button>
 
     </form>
