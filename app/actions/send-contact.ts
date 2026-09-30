@@ -1,9 +1,5 @@
 "use server"
 
-import { Resend } from "resend"
-
-const CONTACT_EMAIL = "solutionslytech@gmail.com"
-
 export type ContactFormState = {
   status: "idle" | "success" | "error"
   message?: string
@@ -20,7 +16,6 @@ export async function sendContact(
   const servico = String(formData.get("servico") ?? "").trim()
   const mensagem = String(formData.get("mensagem") ?? "").trim()
 
-  // Validação básica no servidor
   if (!nome || !email || !telefone || !mensagem) {
     return {
       status: "error",
@@ -36,50 +31,38 @@ export async function sendContact(
     }
   }
 
-  const apiKey = process.env.RESEND_API_KEY
-  if (!apiKey) {
+  const accessKey = process.env.WEB3FORMS_ACCESS_KEY
+  if (!accessKey) {
     return {
       status: "error",
       message: "Serviço de e-mail indisponível no momento.",
     }
   }
 
-  const resend = new Resend(apiKey)
-
-  const bodyLines = [
-    `Nome: ${nome}`,
-    `Empresa: ${empresa || "-"}`,
-    `Telefone: ${telefone}`,
-    `E-mail: ${email}`,
-    `Serviço escolhido: ${servico || "-"}`,
-    "",
-    "Mensagem:",
-    mensagem,
-  ]
-
   try {
-    const { error } = await resend.emails.send({
-      from: "Ly Tech <onboarding@resend.dev>",
-      to: [CONTACT_EMAIL],
-      replyTo: email,
-      subject: "Solicitação de Orçamento - Ly Tech",
-      text: bodyLines.join("\n"),
-      html: `
-        <div style="font-family: Arial, sans-serif; color: #0A1F44; line-height: 1.6;">
-          <h2 style="color: #1da1f2; margin-bottom: 16px;">Solicitação de Orçamento - Ly Tech</h2>
-          <p><strong>Nome:</strong> ${nome}</p>
-          <p><strong>Empresa:</strong> ${empresa || "-"}</p>
-          <p><strong>Telefone:</strong> ${telefone}</p>
-          <p><strong>E-mail:</strong> ${email}</p>
-          <p><strong>Serviço escolhido:</strong> ${servico || "-"}</p>
-          <p style="margin-top: 16px;"><strong>Mensagem:</strong></p>
-          <p style="white-space: pre-wrap;">${mensagem}</p>
-        </div>
-      `,
+    const response = await fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify({
+        access_key: accessKey,
+        subject: "Solicitação de Orçamento - Ly Tech",
+        from_name: "Site Ly Tech",
+        replyto: email,
+        nome,
+        empresa: empresa || "-",
+        telefone,
+        email,
+        servico: servico || "-",
+        mensagem,
+      }),
     })
 
-    if (error) {
-      console.log("[v0] Resend error:", error)
+    const result = (await response.json()) as { success?: boolean }
+
+    if (!response.ok || !result.success) {
       return {
         status: "error",
         message: "Não foi possível enviar. Tente novamente.",
@@ -87,8 +70,7 @@ export async function sendContact(
     }
 
     return { status: "success" }
-  } catch (err) {
-    console.log("[v0] Erro ao enviar contato:", err)
+  } catch {
     return {
       status: "error",
       message: "Não foi possível enviar. Tente novamente.",

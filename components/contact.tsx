@@ -1,5 +1,5 @@
 "use client"
-import { ContactForm } from "@/components/contact-form"
+import { ContactForm } from "@/components/ui/contact-form"
 import { Globe, Mail, MessageSquare, Phone, Send } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
