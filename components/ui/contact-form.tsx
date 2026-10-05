@@ -115,7 +115,7 @@ export function ContactForm() {
 
       <Button type="submit" disabled={isSubmitting} className="w-full bg-primary py-6 text-primary-foreground hover:bg-primary/90">
         <Send data-icon="inline-start" />
-        {isSubmitting ? "Abrindo WhatsApp..." : "Solicitar diagnóstico pelo WhatsApp"}
+        {isSubmitting ? "Abrindo WhatsApp..." : "Solicitar diagnóstico"}
       </Button>
     </form>
   )

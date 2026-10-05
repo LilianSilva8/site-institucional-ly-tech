@@ -37,6 +37,7 @@ export function Hero() {
             <Button 
               size="lg" 
               className="bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-6 text-lg"
+              onClick={() => document.getElementById("contato")?.scrollIntoView({ behavior: "smooth" })}
             >
               Começar meu projeto
               <ArrowRight className="ml-2" size={20} />
