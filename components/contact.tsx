@@ -43,9 +43,12 @@ export function Contact() {
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mt-4 mb-6 text-balance">
             Solicite seu Diagnóstico Digital Gratuito
           </h2>
-          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            Quer descobrir como sua empresa pode melhorar sua presença digital? A Ly Tech realiza uma análise inicial gratuita da presença digital do seu negócio e identifica oportunidades de melhoria em site, redes sociais, apresentação da empresa e geração de contatos. Basta preencher o formulário abaixo.
-          </p>
+          <div className="text-muted-foreground text-lg max-w-2xl mx-auto flex flex-col gap-4">
+            <p>Quer descobrir como sua empresa pode melhorar sua presença digital?</p>
+            <p>
+              A Ly Tech realiza uma análise inicial gratuita da presença digital do seu negócio e identifica oportunidades de melhoria em site, redes sociais, apresentação da empresa e geração de contatos. Basta preencher o formulário abaixo:
+            </p>
+          </div>
         </div>
 
         <div className="grid lg:grid-cols-3 gap-8">
