@@ -4,153 +4,119 @@ import { useState, type FormEvent } from "react"
 import { Send } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
+import { Checkbox } from "@/components/ui/checkbox"
 import { Input } from "@/components/ui/input"
-import { Textarea } from "@/components/ui/textarea"
 import { Label } from "@/components/ui/label"
+import { Textarea } from "@/components/ui/textarea"
+import { WHATSAPP_NUMBER } from "@/lib/whatsapp"
 
-type ContactFormState = {
-  status: "idle" | "success" | "error"
-  message?: string
-}
+const improvementOptions = [
+  "Criar um site",
+  "Melhorar meu site atual",
+  "Melhorar minha presença digital",
+  "Conseguir mais contatos/clientes",
+  "Automatizar processos",
+  "Ainda não sei e gostaria de orientação",
+]
 
 export function ContactForm() {
-  const [state, setState] = useState<ContactFormState>({ status: "idle" })
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const [status, setStatus] = useState<"idle" | "success" | "error">("idle")
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     setIsSubmitting(true)
-    setState({ status: "idle" })
+    setStatus("idle")
 
     const form = event.currentTarget
     const formData = new FormData(form)
-    const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY
+    const improvements = formData.getAll("melhorias") as string[]
+    const authorization = formData.get("autorizacao") === "on"
 
-    if (!accessKey) {
-      setState({ status: "error", message: "Serviço de e-mail indisponível no momento." })
+    if (!authorization || improvements.length === 0) {
+      setStatus("error")
       setIsSubmitting(false)
       return
     }
 
-    try {
-      const response = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          access_key: accessKey,
-          subject: "Solicitação de Orçamento - Ly Tech",
-          from_name: "Site Ly Tech",
-          replyto: formData.get("email"),
-          nome: formData.get("nome"),
-          empresa: formData.get("empresa") || "-",
-          telefone: formData.get("telefone"),
-          email: formData.get("email"),
-          servico: formData.get("servico") || "-",
-          mensagem: formData.get("mensagem"),
-        }),
-      })
-      const result = (await response.json()) as { success?: boolean; message?: string }
+    const message = [
+      "Olá! Gostaria de solicitar meu Diagnóstico Digital Gratuito.",
+      "",
+      `Nome: ${formData.get("nome")}`,
+      `Nome da empresa: ${formData.get("empresa")}`,
+      `Segmento: ${formData.get("segmento")}`,
+      `Instagram da empresa: ${formData.get("instagram") || "Não informado"}`,
+      `O que gostaria de melhorar: ${improvements.join(", ")}`,
+      `WhatsApp: ${formData.get("whatsapp")}`,
+      "",
+      "Autorização: Autorizo a Ly Tech a entrar em contato comigo pelo WhatsApp para apresentar o diagnóstico solicitado.",
+    ].join("\n")
 
-      if (!response.ok || !result.success) {
-        throw new Error(result.message)
-      }
-
-      setState({ status: "success" })
-      form.reset()
-    } catch {
-      setState({ status: "error", message: "Não foi possível enviar. Tente novamente." })
-    } finally {
-      setIsSubmitting(false)
-    }
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer")
+    form.reset()
+    setStatus("success")
+    setIsSubmitting(false)
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6">
-      <div className="grid md:grid-cols-2 gap-6">
-
-        <div className="space-y-2">
+    <form onSubmit={handleSubmit} className="flex flex-col gap-6">
+      <div className="grid gap-6 md:grid-cols-2">
+        <div className="flex flex-col gap-2">
           <Label htmlFor="nome">Nome</Label>
-          <Input
-            id="nome"
-            name="nome"
-            placeholder="Seu nome completo"
-            required
-          />
+          <Input id="nome" name="nome" placeholder="Seu nome completo" required />
         </div>
-
-        <div className="space-y-2">
-          <Label htmlFor="email">Email</Label>
-          <Input
-            id="email"
-            name="email"
-            type="email"
-            placeholder="seu@email.com"
-            required
-          />
+        <div className="flex flex-col gap-2">
+          <Label htmlFor="empresa">Nome da empresa</Label>
+          <Input id="empresa" name="empresa" placeholder="Nome da empresa" required />
         </div>
-
       </div>
 
-      <div className="space-y-2">
-        <Label htmlFor="telefone">Telefone</Label>
-        <Input
-          id="telefone"
-          name="telefone"
-          placeholder="(11) 99999-9999"
-          required
-        />
+      <div className="grid gap-6 md:grid-cols-2">
+        <div className="flex flex-col gap-2">
+          <Label htmlFor="segmento">Segmento</Label>
+          <Input id="segmento" name="segmento" placeholder="Ex.: saúde, varejo, serviços" required />
+        </div>
+        <div className="flex flex-col gap-2">
+          <Label htmlFor="instagram">Instagram da empresa</Label>
+          <Input id="instagram" name="instagram" placeholder="@suaempresa" />
+        </div>
       </div>
 
-      <div className="space-y-2">
-        <Label htmlFor="empresa">Empresa</Label>
-        <Input
-          id="empresa"
-          name="empresa"
-          placeholder="Nome da empresa (opcional)"
-        />
+      <fieldset className="flex flex-col gap-3">
+        <legend className="mb-1 text-sm font-medium">O que você gostaria de melhorar?</legend>
+        {improvementOptions.map((option) => (
+          <label key={option} className="flex items-center gap-3 text-sm text-muted-foreground">
+            <Checkbox name="melhorias" value={option} />
+            <span>{option}</span>
+          </label>
+        ))}
+      </fieldset>
+
+      <div className="flex flex-col gap-2">
+        <Label htmlFor="whatsapp">WhatsApp</Label>
+        <Input id="whatsapp" name="whatsapp" type="tel" placeholder="(11) 99999-9999" required />
       </div>
 
-      <div className="space-y-2">
-        <Label htmlFor="servico">Serviço desejado</Label>
-        <Input
-          id="servico"
-          name="servico"
-          placeholder="Site, e-commerce, landing page..."
-        />
-      </div>
+      <label className="flex items-start gap-3 text-sm text-muted-foreground">
+        <Checkbox name="autorizacao" required className="mt-0.5" />
+        <span>Autorizo a Ly Tech a entrar em contato comigo pelo WhatsApp para apresentar o diagnóstico solicitado.</span>
+      </label>
 
-      <div className="space-y-2">
-        <Label htmlFor="mensagem">Mensagem</Label>
-        <Textarea
-          id="mensagem"
-          name="mensagem"
-          placeholder="Descreva seu projeto ou dúvida..."
-          rows={5}
-          required
-        />
-      </div>
-
-      {state.status === "success" && (
-        <p className="text-sm text-green-600">
-          Mensagem enviada com sucesso! Entraremos em contato em breve.
+      {status === "success" && (
+        <p role="status" className="text-sm text-primary">
+          Mensagem enviada com sucesso. Um de nossos desenvolvedores entrará em contato com você.
+        </p>
+      )}
+      {status === "error" && (
+        <p role="alert" className="text-sm text-destructive">
+          Selecione ao menos uma melhoria e autorize o contato pelo WhatsApp.
         </p>
       )}
 
-      {state.status === "error" && (
-        <p className="text-sm text-red-600">
-          {state.message}
-        </p>
-      )}
-
-      <Button
-        type="submit"
-        disabled={isSubmitting}
-        className="w-full bg-primary hover:bg-primary/90 text-primary-foreground py-6"
-      >
-        <Send size={18} className="mr-2" />
-        {isSubmitting ? "Enviando..." : "Enviar mensagem"}
+      <Button type="submit" disabled={isSubmitting} className="w-full bg-primary py-6 text-primary-foreground hover:bg-primary/90">
+        <Send data-icon="inline-start" />
+        {isSubmitting ? "Abrindo WhatsApp..." : "Solicitar diagnóstico pelo WhatsApp"}
       </Button>
-
     </form>
   )
 }
