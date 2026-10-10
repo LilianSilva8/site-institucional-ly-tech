@@ -15,6 +15,11 @@ const spaceGrotesk = Space_Grotesk({
 export const metadata: Metadata = {
   title: 'Ly Tech | Desenvolvimento Web Profissional',
   description: 'Transformamos ideias em experiências digitais. Especialistas em e-commerce, sites institucionais e ferramentas de link na bio.',
+  icons: {
+    icon: '/images/ly-tech-favicon.jpeg',
+    shortcut: '/images/ly-tech-favicon.jpeg',
+    apple: '/images/ly-tech-favicon.jpeg',
+  },
 }
 
 export default function RootLayout({
