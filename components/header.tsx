@@ -18,65 +18,65 @@ export function Header() {
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border">
-      <div className="container mx-auto px-4 lg:px-8">
-        <div className="flex items-center justify-between h-16 lg:h-20">
-          <Link href="/" className="flex items-center gap-2">
-            <span className="text-xl lg:text-2xl font-bold text-foreground">
+      <div className="container relative mx-auto px-4 lg:px-8">
+        <div className="flex h-16 items-center justify-between lg:h-20">
+          <Link href="/" className="flex items-center gap-2" aria-label="Ly Tech - início">
+            <span className="text-xl font-bold text-foreground lg:text-2xl">
               Ly <span className="text-primary">Tech</span>
             </span>
           </Link>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-8">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="text-muted-foreground hover:text-primary transition-colors text-sm font-medium"
-              >
-                {link.label}
-              </Link>
-            ))}
-          </nav>
-
-          <div className="hidden lg:flex items-center gap-4">
-            <Button
-              className="bg-primary hover:bg-primary/90 text-primary-foreground"
-              onClick={() => document.getElementById("contato")?.scrollIntoView({ behavior: "smooth" })}
-            >
-              Solicitar Orçamento
-            </Button>
-          </div>
-
-          {/* Mobile Menu Button */}
-          <button
-            className="lg:hidden text-foreground p-2"
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-            aria-label="Toggle menu"
+          <Button
+            variant="outline"
+            size="sm"
+            className="absolute left-1/2 -translate-x-1/2 gap-2 border-primary/30 bg-background/80 px-5 text-foreground shadow-sm backdrop-blur-sm hover:border-primary hover:bg-primary/10"
+            onClick={() => setIsMenuOpen(true)}
+            aria-expanded={isMenuOpen}
+            aria-controls="main-menu"
           >
-            {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
+            <Menu data-icon="inline-start" />
+            <span>Menu</span>
+          </Button>
+
+          <Button
+            className="hidden bg-primary text-primary-foreground hover:bg-primary/90 sm:inline-flex"
+            onClick={() => document.getElementById("contato")?.scrollIntoView({ behavior: "smooth" })}
+          >
+            Solicitar Orçamento
+          </Button>
         </div>
 
-        {/* Mobile Navigation */}
         {isMenuOpen && (
-          <nav className="lg:hidden py-4 border-t border-border">
-            <div className="flex flex-col gap-4">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className="text-muted-foreground hover:text-primary transition-colors text-sm font-medium py-2"
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  {link.label}
-                </Link>
-              ))}
-              <Button className="bg-primary hover:bg-primary/90 text-primary-foreground mt-2 w-full">
+          <div className="fixed inset-0 z-50 flex items-start justify-center bg-background/70 px-4 py-5 backdrop-blur-sm sm:py-10" role="presentation" onClick={() => setIsMenuOpen(false)}>
+            <nav
+              id="main-menu"
+              className="relative max-h-[calc(100svh-2.5rem)] w-full max-w-3xl overflow-y-auto rounded-3xl border border-primary/20 bg-card p-6 shadow-2xl sm:max-h-[calc(100svh-5rem)] sm:p-10"
+              aria-label="Navegação principal"
+              onClick={(event) => event.stopPropagation()}
+            >
+              <div className="mb-8 flex items-center justify-between">
+                <span className="text-2xl font-bold text-foreground">Ly <span className="text-primary">Tech</span></span>
+                <Button variant="ghost" size="icon" onClick={() => setIsMenuOpen(false)} aria-label="Fechar menu">
+                  <X />
+                </Button>
+              </div>
+              <div className="grid gap-2 sm:grid-cols-2">
+                {navLinks.map((link) => (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    className="rounded-2xl px-5 py-4 text-lg font-medium text-muted-foreground transition-colors hover:bg-primary/10 hover:text-primary"
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    {link.label}
+                  </Link>
+                ))}
+              </div>
+              <Button className="mt-6 w-full bg-primary text-primary-foreground hover:bg-primary/90" onClick={() => { setIsMenuOpen(false); document.getElementById("contato")?.scrollIntoView({ behavior: "smooth" }) }}>
                 Solicitar Orçamento
               </Button>
-            </div>
-          </nav>
+            </nav>
+          </div>
         )}
       </div>
     </header>

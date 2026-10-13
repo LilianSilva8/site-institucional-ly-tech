@@ -1,6 +1,6 @@
 "use client"
 
-import { Check, Rocket, ArrowRight } from "lucide-react"
+import { Check, Rocket, ArrowRight, ExternalLink } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 const highlights = [
@@ -8,6 +8,13 @@ const highlights = [
   "Landing Pages",
   "Automações",
   "Sistemas personalizados",
+]
+
+const projects = [
+  { title: "Site institucional 01", category: "Site institucional", href: "https://psialinisanches.vercel.app" },
+  { title: "Projeto em destaque 02", category: "Landing page", href: "#" },
+  { title: "Projeto em destaque 03", category: "Sistema personalizado", href: "#" },
+  { title: "Projeto em destaque 04", category: "Automação digital", href: "#" },
 ]
 
 export function Portfolio() {
@@ -27,6 +34,26 @@ export function Portfolio() {
             A Ly Tech está selecionando empresas parceiras para desenvolver projetos com condições especiais.
             Em troca, poderemos apresentar o resultado como parte do nosso portfólio.
           </p>
+        </div>
+
+        <div className="mb-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {projects.map((project, index) => (
+            <article key={project.title} className="group flex min-h-56 flex-col justify-between overflow-hidden rounded-3xl border border-border bg-card p-6 transition-all duration-300 hover:-translate-y-1 hover:border-primary/50 hover:shadow-xl hover:shadow-primary/10">
+              <div>
+                <span className="mb-8 flex size-10 items-center justify-center rounded-2xl bg-primary/10 text-sm font-bold text-primary">
+                  0{index + 1}
+                </span>
+                <p className="mb-2 text-xs font-medium uppercase tracking-wider text-primary">{project.category}</p>
+                <h3 className="text-xl font-semibold text-card-foreground">{project.title}</h3>
+              </div>
+              <Button asChild variant="ghost" className="mt-8 w-fit px-0 text-primary hover:bg-transparent hover:text-primary/80">
+                <a href={project.href} target="_blank" rel="noreferrer">
+                  Ver projeto
+                  <ExternalLink data-icon="inline-end" />
+                </a>
+              </Button>
+            </article>
+          ))}
         </div>
 
         <div className="max-w-4xl mx-auto">

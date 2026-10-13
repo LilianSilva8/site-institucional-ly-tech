@@ -32,7 +32,7 @@ export function Services() {
   return (
     <section id="servicos" className="py-24 lg:py-32 bg-muted/30">
       <div className="container mx-auto px-4 lg:px-8">
-        <div className="text-center mb-16">
+        <div data-reveal className="text-center mb-16">
           <span className="text-primary font-medium text-sm uppercase tracking-wider">Nossos Serviços</span>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mt-4 mb-6 text-balance">
             Soluções completas para sua presença digital
@@ -42,7 +42,7 @@ export function Services() {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div data-stagger className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {services.map((service) => (
             <Card 
               key={service.title} 
