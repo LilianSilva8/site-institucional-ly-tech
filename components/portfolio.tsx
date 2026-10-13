@@ -11,7 +11,7 @@ const highlights = [
 ]
 
 const projects = [
-  { title: "Projeto em destaque 01", category: "Site institucional", href: "#" },
+  { title: "Site institucional 01", category: "Site institucional", href: "https://psialinisanches.vercel.app" },
   { title: "Projeto em destaque 02", category: "Landing page", href: "#" },
   { title: "Projeto em destaque 03", category: "Sistema personalizado", href: "#" },
   { title: "Projeto em destaque 04", category: "Automação digital", href: "#" },
