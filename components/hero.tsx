@@ -5,22 +5,26 @@ import { Button } from "@/components/ui/button"
 
 export function Hero() {
   return (
-    <section id="inicio" className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
-      {/* Background Effects */}
-      <div className="absolute inset-0 bg-background">
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-3xl" />
-        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-secondary/20 rounded-full blur-3xl" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-accent/10 rounded-full blur-3xl" />
-      </div>
+    <section
+      id="inicio"
+      className="relative flex min-h-[calc(100svh-5rem)] items-center overflow-hidden pt-20"
+      style={{
+        backgroundImage: "url('https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Foto%20lytech-6IJRZS7KpuPz8NqtGOiYeI9J5mDRiI.jpeg')",
+        backgroundPosition: "center",
+        backgroundSize: "cover",
+      }}
+    >
+      <div className="absolute inset-0 bg-gradient-to-r from-[#031329]/95 via-[#031329]/75 to-[#031329]/20" />
+      <div className="absolute inset-0 bg-[#031329]/20" />
 
-      <div className="container mx-auto px-4 lg:px-8 relative z-10">
-        <div className="max-w-4xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm font-medium mb-8">
-            <Sparkles size={16} />
+      <div className="container relative z-10 mx-auto px-4 py-20 sm:px-6 lg:px-8">
+        <div className="max-w-3xl text-left">
+          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-primary/30 bg-[#031329]/55 px-4 py-2 text-sm font-medium text-primary backdrop-blur-sm sm:mb-8">
+            <Sparkles size={16} aria-hidden="true" />
             <span>Transformando ideias em realidade digital</span>
           </div>
 
-          <h1 className="text-4xl md:text-5xl lg:text-7xl font-bold text-foreground mb-6 leading-tight text-balance">
+          <h1 className="mb-6 max-w-3xl text-4xl font-bold leading-tight text-white text-balance sm:text-5xl lg:text-7xl">
             Desenvolvemos{" "}
             <span className="bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">
               soluções web
@@ -28,24 +32,23 @@ export function Hero() {
             que impulsionam seu negócio
           </h1>
 
-          <p className="text-lg md:text-xl text-muted-foreground mb-10 max-w-2xl mx-auto leading-relaxed text-pretty">
-            E-commerce, sites institucionais e ferramentas de link na bio. 
-            Criamos experiências digitais que convertem visitantes em clientes.
+          <p className="mb-10 max-w-2xl text-base leading-relaxed text-white/80 text-pretty sm:text-lg md:text-xl">
+            E-commerce, sites institucionais e ferramentas de link na bio. Criamos experiências digitais que convertem visitantes em clientes.
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button 
-              size="lg" 
-              className="bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-6 text-lg"
+          <div className="flex flex-col gap-4 sm:flex-row">
+            <Button
+              size="lg"
+              className="w-full bg-primary px-8 py-6 text-lg text-primary-foreground hover:bg-primary/90 sm:w-auto"
               onClick={() => document.getElementById("contato")?.scrollIntoView({ behavior: "smooth" })}
             >
               Começar meu projeto
               <ArrowRight className="ml-2" size={20} />
             </Button>
-            <Button 
-              size="lg" 
-              variant="outline" 
-              className="border-border text-foreground hover:bg-muted px-8 py-6 text-lg"
+            <Button
+              size="lg"
+              variant="outline"
+              className="w-full border-white/40 bg-white/10 px-8 py-6 text-lg text-white backdrop-blur-sm hover:bg-white/20 hover:text-white sm:w-auto"
               onClick={() => document.getElementById("portfolio")?.scrollIntoView({ behavior: "smooth" })}
             >
               Participar do Portfólio
