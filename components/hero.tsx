@@ -14,6 +14,12 @@ export function Hero() {
         backgroundSize: "cover",
       }}
     >
+      <div
+        data-hero-image
+        className="absolute inset-0 scale-105 bg-cover bg-center"
+        style={{ backgroundImage: "inherit" }}
+        aria-hidden="true"
+      />
       <div className="absolute inset-0 bg-gradient-to-r from-[#031329]/95 via-[#031329]/75 to-[#031329]/20" />
       <div className="absolute inset-0 bg-[#031329]/20" />
 

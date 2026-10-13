@@ -5,10 +5,12 @@ import { Portfolio } from "@/components/portfolio"
 import { About } from "@/components/about"
 import { Contact } from "@/components/contact"
 import { Footer } from "@/components/footer"
+import { ScrollAnimations } from "@/components/scroll-animations"
 
 export default function Home() {
   return (
     <main className="min-h-screen bg-background">
+      <ScrollAnimations />
       <Header />
       <Hero />
       <Services />
