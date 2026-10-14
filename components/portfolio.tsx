@@ -12,7 +12,7 @@ const highlights = [
 
 const projects = [
   { title: "Site institucional 01", category: "Site institucional", href: "https://psialinisanches.vercel.app" },
-  { title: "Projeto em destaque 02", category: "Landing page", href: "#" },
+  { title: "E-book Sales Page", category: "E-book Sales Page", href: "https://psi-alinisanches.hotmart.host/compreender-para-transformar-um-novo-olhar-a-partir-da-psicanalise-bd93dd81-e21e-4fe1-aa5e-03030b602f8f" },
   { title: "Projeto em destaque 03", category: "Sistema personalizado", href: "#" },
   { title: "Projeto em destaque 04", category: "Automação digital", href: "#" },
 ]
@@ -27,13 +27,12 @@ export function Portfolio() {
       <div className="container mx-auto px-4 lg:px-8">
         <div className="text-center mb-12">
           <span className="text-primary font-medium text-sm uppercase tracking-wider">Portfólio</span>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mt-4 mb-6 text-balance">
-            Estamos construindo nossos primeiros cases de sucesso
-          </h2>
-          <p className="text-muted-foreground text-lg max-w-3xl mx-auto leading-relaxed text-pretty">
-            A Ly Tech está selecionando empresas parceiras para desenvolver projetos com condições especiais.
-            Em troca, poderemos apresentar o resultado como parte do nosso portfólio.
-          </p>
+<h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mt-4 mb-6 text-balance">
+  Conheça nosso portfólio de serviços entregues
+</h2>
+<p className="text-muted-foreground text-lg max-w-3xl mx-auto leading-relaxed text-pretty">
+  Explore projetos desenvolvidos pela Ly Tech e veja como transformamos ideias em experiências digitais funcionais, estratégicas e prontas para gerar resultados.
+</p>
         </div>
 
         <div className="mb-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -77,11 +76,8 @@ export function Portfolio() {
                 ))}
               </div>
 
-              <div className="text-center">
-                <p className="text-lg text-card-foreground font-semibold mb-6 text-balance">
-                  Quer ser um dos primeiros parceiros?
-                </p>
-                <Button
+<div className="text-center">
+  <Button
                   size="lg"
                   onClick={scrollToContact}
                   className="bg-primary hover:bg-primary/90 text-primary-foreground gap-2"
