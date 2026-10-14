@@ -4,6 +4,7 @@ import { useMemo, useState } from "react"
 import Link from "next/link"
 import { Check, CircleHelp } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { WHATSAPP_NUMBER } from "@/lib/whatsapp"
 
 const plans = [
   {
@@ -103,7 +104,7 @@ export function PricingPlans() {
                     </button>
                   </div>
                   <Button className="mt-5 w-full" disabled={!selectedSupport} asChild={Boolean(selectedSupport)}>
-                    {selectedSupport ? <Link href="/#contato">Tenho interesse</Link> : <span>Selecione um suporte</span>}
+                    {selectedSupport ? <a href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Tenho interesse em contratar o plano ${plan.name}`)}`} target="_blank" rel="noreferrer">Tenho interesse</a> : <span>Selecione um suporte</span>}
                   </Button>
                 </div>
               </article>

@@ -1,5 +1,7 @@
 import type { Metadata } from "next"
 import { PricingPlans } from "@/components/pricing-plans"
+import { Header } from "@/components/header"
+import { Footer } from "@/components/footer"
 
 export const metadata: Metadata = {
   title: "Planos | Ly Tech",
@@ -7,5 +9,11 @@ export const metadata: Metadata = {
 }
 
 export default function PlanosPage() {
-  return <PricingPlans />
+  return (
+    <main className="min-h-screen bg-background">
+      <Header />
+      <PricingPlans />
+      <Footer />
+    </main>
+  )
 }
