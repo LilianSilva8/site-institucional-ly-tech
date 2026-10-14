@@ -12,7 +12,7 @@ const highlights = [
 
 const projects = [
   { title: "Site institucional 01", category: "Site institucional", href: "https://psialinisanches.vercel.app" },
-  { title: "Projeto em destaque 02", category: "Landing page", href: "#" },
+  { title: "E-book Sales Page", category: "E-book Sales Page", href: "https://psi-alinisanches.hotmart.host/compreender-para-transformar-um-novo-olhar-a-partir-da-psicanalise-bd93dd81-e21e-4fe1-aa5e-03030b602f8f" },
   { title: "Projeto em destaque 03", category: "Sistema personalizado", href: "#" },
   { title: "Projeto em destaque 04", category: "Automação digital", href: "#" },
 ]
