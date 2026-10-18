@@ -2,6 +2,7 @@
 
 import { ShoppingCart, Building2, Link2, ArrowRight } from "lucide-react"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import Link from "next/link"
 import { Button } from "@/components/ui/button"
 
 const services = [
@@ -70,11 +71,14 @@ export function Services() {
                     </li>
                   ))}
                 </ul>
-                <Button 
-                  variant="ghost" 
+                <Button
+                  asChild
+                  variant="ghost"
                   className="p-0 h-auto text-primary hover:text-primary/80 hover:bg-transparent group-hover:translate-x-1 transition-transform"
                 >
-                  Saiba mais <ArrowRight size={16} className="ml-2" />
+                  <Link href="https://lytechnology.com.br/planos">
+                    Saiba mais <ArrowRight size={16} className="ml-2" />
+                  </Link>
                 </Button>
               </CardContent>
             </Card>
