@@ -6,12 +6,12 @@ import { Menu, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 const navLinks = [
-  { href: "#inicio", label: "Início" },
-  { href: "#servicos", label: "Serviços" },
-  { href: "#portfolio", label: "Portfólio" },
-  { href: "/planos", label: "Planos" },
-  { href: "#sobre", label: "Sobre" },
-  { href: "#contato", label: "Contato" },
+  { href: "https://lytechnology.com.br/#inicio", label: "Início" },
+  { href: "https://lytechnology.com.br/#servicos", label: "Serviços" },
+  { href: "https://lytechnology.com.br/#portfolio", label: "Portfólio" },
+  { href: "https://lytechnology.com.br/planos", label: "Planos" },
+  { href: "https://lytechnology.com.br/#sobre", label: "Sobre" },
+  { href: "https://lytechnology.com.br/#contato", label: "Contato" },
 ]
 
 export function Header() {
