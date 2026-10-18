@@ -49,9 +49,9 @@ export function Hero() {
               size="lg"
               variant="outline"
               className="w-full border-white/40 bg-white/10 px-8 py-6 text-lg text-white backdrop-blur-sm hover:bg-white/20 hover:text-white sm:w-auto"
-              onClick={() => document.getElementById("portfolio")?.scrollIntoView({ behavior: "smooth" })}
+              onClick={() => { window.location.href = "https://lytechnology.com.br/#portfolio" }}
             >
-              Participar do Portfólio
+              Ver Portfólio
             </Button>
           </div>
         </div>
