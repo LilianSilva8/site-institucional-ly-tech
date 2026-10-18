@@ -10,9 +10,9 @@ const footerLinks = [
   {
     title: "Serviços",
     links: [
-      { label: "E-commerce", href: "#servicos" },
-      { label: "Sites Institucionais", href: "#servicos" },
-      { label: "Link na Bio", href: "#servicos" },
+      { label: "E-commerce", href: "/#servicos" },
+      { label: "Sites Institucionais", href: "/#servicos" },
+      { label: "Link na Bio", href: "/#servicos" },
     ],
   },
   {
