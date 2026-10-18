@@ -1,6 +1,6 @@
 "use client"
 import { ContactForm } from "@/components/ui/contact-form"
-import { Globe, Mail, MessageSquare, Phone, Send } from "lucide-react"
+import { Instagram, Mail, MessageSquare, Phone, Send } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
@@ -27,10 +27,10 @@ const contactInfo = [
     href: "https://wa.me/5511925301973",
   },
   {
-    icon: Globe,
-    title: "Website",
-    value: "www.lytechnology.com.br",
-    href: "https://www.lytechnology.com.br",
+    icon: Instagram,
+    title: "Instagram",
+    value: "@lytechsolutions",
+    href: "https://instagram.com/lytechsolutions",
   },
 ]
 
